@@ -210,8 +210,10 @@ def main():
     reviewed = sum(p["type"] != "preprint" for p in listed)
     years = [p["y"] for p in listed]
     version = [(r'(publications\.js\?v=)[^"]*(")', today.strftime("%Y%m%d"))]
-    edit("index.html", [(r'(data-num=")\d+(" data-suffix="pubs")', str(reviewed))] + version)
-    edit("research.html", [(r"(>)[\w-]+( peer-reviewed outputs)", words(reviewed))])
+    edit("index.html", [(r'(data-num=")\d+(" data-suffix="pubs")', str(reviewed)),
+                        (r"(>)\d+\+( peer-reviewed<)", f"{reviewed // 5 * 5}+")] + version)
+    edit("research.html", [(r"(>)[\w-]+( peer-reviewed outputs)", words(reviewed)),
+                           (r"(across <em>)[\w-]+(</em> years)", words(max(years) - min(years)).lower())])
     edit("publications.html", [
         (r"(>)[\w-]+( peer-reviewed papers, book chapters, and preprints)", words(total)),
         (r"(Publications · )\d{4} — \d{4}(<)", f"{min(years)} — {max(years)}"),

@@ -3,3 +3,7 @@
 10.21203/rs.3.rs-687133/v1  # preprint of the Applied Sciences 2022 Sphingobium paper
 10.7287/peerj.preprints.27617v1  # preprint of the PeerJ 2020 Pemsol paper
 10.5923/j.ijis.20120204.02  # already listed as "Techno-microbial hazard of computer keyboard"
+10.1002/9781394234769.ch37  # second registration of the Eleusine indica chapter
+10.1002/9781394234769.ch38  # second registration of the Cyclopia genistoides chapter
+10.1101/2024.02.16.580706  # preprint of the PLOS Pathogens 2024 paper
+10.4314/njb.v41i2.3  # second registration of the 2024 Nigerian Journal of Biotechnology paper
