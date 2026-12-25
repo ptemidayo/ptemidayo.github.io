@@ -1,0 +1,39 @@
+name: Update publications
+
+on:
+  schedule:
+    - cron: "17 9 1 * *" # 09:17 UTC on the 1st of every month
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: update-publications
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look for new publications
+        run: python3 scripts/update_publications.py
+      # The "last checked" date changes every run, so there is a commit every month.
+      # That also stops GitHub switching the schedule off after 60 quiet days.
+      - name: Save changes
+        id: save
+        run: |
+          git add publications.js publications.html index.html research.html
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Monthly publications update"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # A push made by a workflow does not always rebuild a site published from a branch.
+      - name: Rebuild the site
+        if: steps.save.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"

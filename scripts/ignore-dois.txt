@@ -1,0 +1,5 @@
+# DOIs that should never be added to the site, one per line. Text after # is a note.
+10.2139/ssrn.2037816  # already listed as "Combating cybercrime in a cashless economy"
+10.21203/rs.3.rs-687133/v1  # preprint of the Applied Sciences 2022 Sphingobium paper
+10.7287/peerj.preprints.27617v1  # preprint of the PeerJ 2020 Pemsol paper
+10.5923/j.ijis.20120204.02  # already listed as "Techno-microbial hazard of computer keyboard"
