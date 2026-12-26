@@ -460,12 +460,32 @@ function mountContact() {
   });
 }
 
+// ---------- GALLERY (research.html) ----------
+function mountGallery() {
+  const strip = document.querySelector('.gallery');
+  if (!strip) return;
+  const buttons = document.querySelectorAll('[data-gallery]');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const refresh = () => buttons.forEach(b => {
+    const end = strip.scrollWidth - strip.clientWidth;
+    b.disabled = +b.dataset.gallery < 0 ? strip.scrollLeft < 4 : strip.scrollLeft > end - 4;
+  });
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const step = strip.querySelector('figure').offsetWidth + 20;
+    strip.scrollBy({ left: +b.dataset.gallery * step, behavior: calm ? 'auto' : 'smooth' });
+  }));
+  strip.addEventListener('scroll', refresh, { passive: true });
+  window.addEventListener('resize', refresh);
+  refresh();
+}
+
 // ---------- DOM ready ----------
 document.addEventListener('DOMContentLoaded', () => {
   markActiveNav();
   mountTextSize();
   mountPublications();
   mountContact();
+  mountGallery();
   mountTutor();
 
   // Count-up for stats on home

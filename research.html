@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css?v=1776625758112"/>
+<link rel="stylesheet" href="styles.css?v=20261225b"/>
 </head>
 <body>
 
@@ -104,6 +104,47 @@
   </div>
 </section>
 
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="gallery-head">
+      <div>
+        <div class="eyebrow">Gallery</div>
+        <h2 class="display" style="margin-top:20px;">Field, bench, <em>people</em>.</h2>
+      </div>
+      <div class="gallery-nav">
+        <button type="button" data-gallery="-1" aria-label="Previous photos">←</button>
+        <button type="button" data-gallery="1" aria-label="Next photos">→</button>
+      </div>
+    </div>
+    <div class="gallery" tabindex="0" role="region" aria-label="Research photos, scroll sideways">
+      <figure>
+        <img src="assets/gallery/soil-sample.jpg" width="1280" height="720" loading="lazy" alt="A shovel holding dry, crumbly soil above grass"/>
+        <figcaption>Collecting soil in the field</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/gallery/tube-rack.jpg" width="1400" height="788" loading="lazy" alt="A rack of labelled plastic tubes with purple caps, several holding purple liquid"/>
+        <figcaption>Labelled tubes at the bench, 2016</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/gallery/dye-flasks.jpg" width="1400" height="788" loading="lazy" alt="Four flasks on a steel bench labelled Acid Blue, Acid Blue plus bacteria, Reactive Black, and Reactive Black plus bacteria"/>
+        <figcaption>Testing dyes with and without bacteria: Acid Blue and Reactive Black, 2016</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/gallery/group-indoors.jpg" width="1333" height="1000" loading="lazy" alt="Nine people posing together indoors"/>
+        <figcaption>With colleagues</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/gallery/group-ruins.jpg" width="1333" height="1000" loading="lazy" alt="Eleven people standing in a row in front of an old stone wall"/>
+        <figcaption>With colleagues, 2015</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/gallery/group-event.jpg" width="720" height="540" loading="lazy" alt="Ten people standing in front of display banners at an indoor event"/>
+        <figcaption>At a research event</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="section forest">
   <div class="container" style="text-align:center;">
     <div class="eyebrow" style="justify-content:center;">Read the archive</div>
@@ -124,7 +165,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=1776625758112"></script>
+<script src="app.js?v=20261225b"></script>
 <script>
   document.querySelectorAll('[data-art]').forEach(el => {
     const kind = el.dataset.art;

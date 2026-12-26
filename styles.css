@@ -581,3 +581,15 @@ footer .bot { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--i
 .art-helix, .art-petri, .art-contour, .art-cells, .art-waves {
   width: 100%; height: 100%;
 }
+
+/* ========== RESEARCH GALLERY ========== */
+.gallery-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px; }
+.gallery-nav { display: flex; gap: 8px; }
+.gallery-nav button { width: 48px; height: 48px; background: transparent; border: 1px solid var(--ink); color: var(--ink); font-size: 18px; cursor: pointer; }
+.gallery-nav button:hover:not(:disabled) { background: var(--ink); color: var(--bone); }
+.gallery-nav button:disabled { opacity: 0.3; cursor: default; }
+.gallery { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 16px; }
+.gallery:focus-visible, .gallery-nav button:focus-visible { outline: 2px solid var(--clay); outline-offset: 4px; }
+.gallery figure { flex: 0 0 auto; width: min(560px, 82vw); margin: 0; scroll-snap-align: start; }
+.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--bone-2); }
+.gallery figcaption { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
